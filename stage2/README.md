@@ -19,17 +19,28 @@ rmarkdown::render("SVH_Stage2.Rmd")
 
 The selection script fixes model forms using initial training and re-estimates their coefficients at each origin. It saves forecasts, overall and horizon-wise MAE/RMSE, a residual ACF plot and the winning challenger in `outputs/selection/`. Expected totals are 462 forecasts (154 per model) and 42 horizon scores. The lower selection MAE among SARIMA and ETS determines the challenger; seasonal naive is retained as the benchmark.
 
-### Route A registration
-Selection also produces a draft `route_A_registration.md`. The proposed tests use horizons 1, 3 and 7, familywise alpha 0.05, Holm adjustment, Newey–West lag 2 and a 500-rental practical bias tolerance. The team must approve these settings and the tie rules before committing the registration. Any changes require matching code and registration text. The registration, model forms and selection results must be committed before calibration; the calibration script verifies that these files are tracked and unchanged.
+### Route A Registration
+
+For our investigation, we selected Route A to check forecast bias at horizons 1, 3 and 7. Our planned settings include a familywise significance level of 0.05, Holm adjustment, Newey–West lag of 2 and a practical bias tolerance of 500 rentals.
+
+The selection script generates `route_A_registration.md` with the selected challenger and investigation settings. These settings and the tie-breaking rules are finalized before calibration. The calibration script checks that the registration, model forms and selection results have been committed and remain unchanged.
 
 ### Calibration
+
 ```sh
 Rscript stage2.R calibrate
 ```
 
-Calibration requires a Git checkout (for example, the planned Actions workflow). An optional second argument is the path to an official `day.csv`. The script otherwise retrieves the dataset from UCI, reads only through September 9, 2012 and compares the first 394 observations with the selection file.
+The calibration script runs within a Git checkout, including through GitHub Actions. It retrieves the bike-sharing dataset from UCI or accepts the path to a local copy of `day.csv`. Only observations through September 9, 2012 are used. The first 394 observations are checked against our existing training and selection data.
 
-Both finalists receive model-based and empirical 90% intervals. There are 28 separate empirical radii (31 errors per radius, rank 29), with no pooling. Model-based upper bounds are used for the six-policy replay, with 31 Sunday decisions and costs at r/2, r and 2r. Empirical interval summaries on calibration data are in-sample. Outputs are saved in `outputs/calibration/`, with development data in `data/development.csv` and the proposed freeze settings in `protocol.md`.
+For both finalist models, we calculate model-based and empirical 90% prediction intervals. We use a separate empirical radius for each horizon, giving 28 radii in total. Each radius is based on 31 absolute errors, with the 29th smallest error used as the radius. Errors from different horizons are not pooled.
 
-### Freeze and final evaluation
-The December 7 freeze consists of a reviewed `protocol.md`, the calibration outputs and a Git tag named `freeze`. The final dates (September 10–October 28, 2012) remain excluded until Stage 3. `route_A_finish.R` is reserved for the post-freeze investigation. `protocol_checklist.md` lists the required freeze settings.
+We compare six decision policies across 31 Sunday decisions. Model-based upper bounds are used for the interval-based policies, and costs are compared at r/2, r and 2r. The empirical interval summaries calculated on calibration data are treated as in-sample results.
+
+The calibration results are stored in `outputs/calibration/`, the development dataset in `data/development.csv` and the proposed freeze settings in `protocol.md`.
+
+### Freeze and Final Evaluation
+
+Our Stage 2 work concludes with the finalized `protocol.md`, calibration results and a Git commit tagged `freeze` by December 7.
+
+The final evaluation period (September 10–October 28, 2012) remains unused until Stage 3. The Route A investigation is completed after the freeze using `route_A_finish.R`. The required freeze settings are listed in `protocol_checklist.md`.
