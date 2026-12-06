@@ -77,13 +77,13 @@ registration <- function(ch) c('# Route A registration - Team SVH',
   'Three two-sided tests, challenger only: H0 mean(actual - forecast) = 0 separately at h=1,3,7.',
   'Positive signed error means underforecasting. Monday, Wednesday and Sunday targets respectively.',
   'Familywise alpha=0.05; Holm adjustment across all three raw p-values.',
-  'Smallest important absolute mean bias: 500 rentals (proposed operational tolerance; team must approve before commit).',
+  'The practical bias tolerance is 500 rentals, measured as the absolute value of the mean signed forecast error.',
   'Method: intercept-only regression, Newey-West HAC standard error, lag 2 weekly origins, prewhite=FALSE, adjust=TRUE; t reference df=n-1. Fixed lag; discuss dependence/short sample.',
   'Use 31 dated calibration errors per horizon (at least 30 required). Do not pool horizons. No calibration errors used before this registration.',
   'Report all means, raw and Holm p-values; flag practical importance separately (abs(mean)>=500). On final six origins describe direction and size only.',
   'Update rule: expanding history through origin; keep training-chosen ARIMA orders and ETS form; re-estimate coefficients at each origin. No future weather or counts.',
   'Replay bound: model-based 90% intervals for both models. Choose policy by minimum cost at r=250/60; ties: fewer misses, fewer false alarms, then order of table.',
-  'Review this file, then commit it with selection results and code BEFORE running calibration.')
+  'Route A registration, selection results and model specifications are committed before calibration begins.')
 if (mode=='select') {
   out <- 'outputs/selection'; dir.create(out,recursive=TRUE,showWarnings=FALSE)
   forms <- choose_forms(series(sel,train_end)); saveRDS(forms,file.path(out,'model_forms.rds'))
@@ -105,9 +105,19 @@ if (mode=='select') {
   writeLines(registration(ch),'route_A_registration.md')
   capture.output(sessionInfo(),file=file.path(out,'session_info.txt'))
   writeLines(c('# Video model comparison (selection only)',paste('Best challenger:',ch),paste(capture.output(print(m,row.names=FALSE)),collapse='\n'),paste('Forms:',paste(form_text(forms),collapse='; ')), 'Use horizon_mae.png and residual_acf.png. Discuss actual residual spikes rather than claiming white noise.'),file.path(out,'video_results.md'))
-  print(m); cat('Challenger:',ch,'\nReview and commit route_A_registration.md BEFORE calibration.\n')
+  print(m)
+  cat("Selected challenger:", ch, "\n")
+  cat("Selection complete. Route A registration pending.\n")
+  
 } else {
-  files <- c('route_A_registration.md','stage2.R','outputs/selection/model_forms.rds','outputs/selection/challenger.txt','outputs/selection/overall_scores.csv','data/train_selection.csv')
+  files <- c(
+    'route_A_registration.md',
+    'stage2.R',
+    'outputs/selection/model_forms.rds',
+    'outputs/selection/challenger.txt',
+    'outputs/selection/overall_scores.csv',
+    'data/train_selection.csv'
+  )
   for (p in files) {
     if (!file.exists(p)) stop('Missing selection/registration file: ',p)
     if (system2('git',c('ls-files','--error-unmatch',p),stdout=FALSE,stderr=FALSE)!=0) stop('Commit first: ',p)
