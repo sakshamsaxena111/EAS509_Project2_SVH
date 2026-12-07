@@ -19,6 +19,8 @@ The proposed Route A design uses three two-sided tests on the winning challenger
 
 Status: these settings are proposals, not registered decisions. Team approval and a dated registration commit are required before calibration errors are opened. Final outcomes remain reserved for Stage 3.
 
+**December 6, 2026 – Registration finalized.** We finalized Route A after comparing the models on the selection data. ETS had the lowest overall MAE, so we selected it as our challenger and kept seasonal naive as the benchmark. We recorded our three hypotheses, bias tolerance, significance level and testing method in commit `6c7064e6bbcdfbaf09d3f539686e8dbdd466a08c` before running calibration. We kept these settings unchanged during calibration.
+
 ## Stage 2 results review (December 7, 2026)
 
 **Model selection.** The selection outputs show overall MAE of 746.17 for ETS, 918.52 for SARIMA and 941.18 for seasonal naive, each based on 154 forecasts. ETS also has the lowest overall RMSE (977.87). Under the registered MAE rule, ETS is the challenger and seasonal naive remains the benchmark. At the seven-day decision lead, seasonal naive has lower MAE (725.27 versus 749.42). This is why forecast accuracy alone does not determine the staffing policy. Evidence: `outputs/selection/overall_scores.csv`, `horizon_scores.csv` and `route_A_registration.md`. If later evaluation favors the benchmark, any model change should be proposed for fresh data rather than applied retrospectively.
