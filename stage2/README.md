@@ -8,8 +8,7 @@ This project forecasts daily bike rentals and uses the next Sunday's forecast to
 The included `data/train_selection.csv` contains 394 daily observations from January 1, 2011 to January 29, 2012 (310 training and 84 selection days). The development dataset, `data/development.csv`, contains 618 daily observations through September 9, 2012, with no missing dates. Model selection and calibration outputs are available. Final evaluation dates remain reserved for Stage 3. See `data/SOURCES.md` for data provenance.
 
 ## Reproducing the analysis
-R dependencies: `forecast`, `knitr`, `rmarkdown` and `sandwich`. Commands are run from the `stage2` directory. The GitHub Actions workflow is planned at `.github/workflows/stage2.yml`; it is not included in the initial setup.
-
+We carried out the forecasting and calibration analysis in RStudio using the forecast, knitr, rmarkdown and sandwich packages. All scripts are run from the stage2 directory. We saved the forecasts, evaluation results and R session information in the repository so that our analysis can be reproduced.
 ### Selection
 ```r
 install.packages(c("forecast", "knitr", "rmarkdown", "sandwich"))
@@ -41,7 +40,7 @@ The selection script generates `route_A_registration.md` with the selected chall
 Rscript stage2.R calibrate
 ```
 
-The calibration script runs within a Git checkout, including through GitHub Actions. It retrieves the bike-sharing dataset from UCI or accepts the path to a local copy of `day.csv`. Only observations through September 9, 2012 are used. The first 394 observations are checked against our existing training and selection data.
+We ran calibration from a local Git checkout after committing our model selection results and Route A registration. The script downloads the official bike-sharing dataset from UCI or accepts a local copy of day.csv. We used only observations through September 9, 2012, and confirmed that the first 394 observations matched our existing training and selection data. It retrieves the bike-sharing dataset from UCI or accepts the path to a local copy of `day.csv`. Only observations through September 9, 2012 are used. The first 394 observations are checked against our existing training and selection data.
 
 For both finalist models, we calculate model-based and empirical 90% prediction intervals. We use a separate empirical radius for each horizon, giving 28 radii in total. Each radius is based on 31 absolute errors, with the 29th smallest error used as the radius. Errors from different horizons are not pooled.
 
@@ -50,6 +49,18 @@ We compare six decision policies across 31 Sunday decisions. Model-based upper b
 The calibration results are stored in `outputs/calibration/`, including forecasts, empirical radii, interval summaries, actions, policy replay and Route A errors. The development dataset is stored in `data/development.csv`.
 
 There were 31 Sunday decisions and 6 events. ETS / point has the lowest calibration replay cost at all three tested cost ratios. At the base ratio (250/60), it has 1 miss, 5 false alarms and a normalized cost of 9.17, compared with 15.50 for seasonal naive / point. The upper-bound ETS rule eliminates misses but produces 20 false alarms. These are development results, not final evaluation results. The preferred policy and remaining freeze settings must be confirmed in `protocol.md` before final evaluation.
+
+### Stage 2 report
+
+Our Stage 2 report brings together the model comparison, residual diagnostics, dated decision example, prediction intervals, policy replay and Route A feasibility results. We generated the complete report using the saved selection and calibration outputs.
+
+```r
+rmarkdown::render(
+  "SVH_Stage2.Rmd",
+  params = list(show_calibration = TRUE)
+)
+```
+The report uses development data only. The final evaluation remains separate and will follow the frozen protocol in Stage 3.
 
 ### Freeze and Final Evaluation
 
