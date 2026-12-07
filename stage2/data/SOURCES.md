@@ -8,4 +8,4 @@ UCI Bike Sharing Dataset — Hadi Fanaee-T (2013). DOI: 10.24432/C5W894.
 
 `train_selection.csv` contains `dteday` (date) and `cnt` (total daily rentals). The first 310 observations (January 1–November 6, 2011) come from the Stage 1 training CSV. The remaining 84 observations (November 7, 2011–January 29, 2012) were transcribed from the public copy listed above.
 
-Verification against the official UCI archive is pending. The calibration script checks all first 394 dates and counts against the official `day.csv` and reads only the first 618 observations, ending September 9, 2012. Final evaluation observations are not part of the Stage 2 data file.
+During Stage 2, we downloaded the official UCI dataset and checked the first 394 daily observations against our training and selection data. All dates and rental counts matched. Our development dataset contains 618 daily observations from January 1, 2011, to September 9, 2012. We kept the final evaluation period separate and did not use it during model selection or calibration.
