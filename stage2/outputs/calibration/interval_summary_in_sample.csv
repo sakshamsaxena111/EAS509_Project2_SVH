@@ -1,0 +1,5 @@
+"model","interval_method","n","covered","mean_width","calibration_only"
+"ETS","empirical",434,406,3766.79433869206,TRUE
+"Seasonal naive","empirical",434,406,4828,TRUE
+"ETS","model-based",434,374,3108.18202842872,TRUE
+"Seasonal naive","model-based",434,390,4624.20858309113,TRUE
