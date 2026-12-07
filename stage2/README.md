@@ -5,7 +5,7 @@ Team SVH: Saksham Saxena, Varshitha Gangadi, Harini Karnati
 This project forecasts daily bike rentals and uses the next Sunday's forecast to decide whether a staffing and bike review is needed. Stage 2 compares seasonal naive, seasonal ARIMA (SARIMA) and ETS in R. All models use a weekly time series (period 7) and issue 14-day forecasts on Sundays. The staffing decision uses day 7, a threshold of 1.25 times the median of the last eight observed Sunday counts, and costs of 250 for a miss and 60 for a false alarm.
 
 ## Data and current status
-The included `data/train_selection.csv` contains 394 daily observations from January 1, 2011 to January 29, 2012 (310 training and 84 selection days). The reference seasonal-naive scores have been calculated independently: MAE 941.1818 and RMSE 1224.8451 rentals across 154 forecasts. The R fits and official data cross-check are pending. The calibration and final observations are not included in the initial package. See `data/SOURCES.md` for data provenance.
+The included `data/train_selection.csv` contains 394 daily observations from January 1, 2011 to January 29, 2012 (310 training and 84 selection days). The development dataset, `data/development.csv`, contains 618 daily observations through September 9, 2012, with no missing dates. Model selection and calibration outputs are available. Final evaluation dates remain reserved for Stage 3. See `data/SOURCES.md` for data provenance.
 
 ## Reproducing the analysis
 R dependencies: `forecast`, `knitr`, `rmarkdown` and `sandwich`. Commands are run from the `stage2` directory. The GitHub Actions workflow is planned at `.github/workflows/stage2.yml`; it is not included in the initial setup.
@@ -19,9 +19,19 @@ rmarkdown::render("SVH_Stage2.Rmd")
 
 The selection script fixes model forms using initial training and re-estimates their coefficients at each origin. It saves forecasts, overall and horizon-wise MAE/RMSE, a residual ACF plot and the winning challenger in `outputs/selection/`. Expected totals are 462 forecasts (154 per model) and 42 horizon scores. The lower selection MAE among SARIMA and ETS determines the challenger; seasonal naive is retained as the benchmark.
 
+### Selection results
+
+| Model | Forecasts | MAE | RMSE |
+|---|---:|---:|---:|
+| ETS | 154 | 746.17 | 977.87 |
+| SARIMA | 154 | 918.52 | 1176.52 |
+| Seasonal naive | 154 | 941.18 | 1224.85 |
+
+ETS (A,N,N) is the selected challenger, with seasonal naive retained as the benchmark. ETS reduced overall selection MAE by 20.72% relative to seasonal naive. At the seven-day staffing lead, seasonal naive had a slightly lower MAE (725.27 versus 749.42 for ETS). The overall selection metric and the operational decision costs are therefore evaluated separately. See `outputs/selection/overall_scores.csv` and `horizon_scores.csv` for details.
+
 ### Route A Registration
 
-For our investigation, we selected Route A to check forecast bias at horizons 1, 3 and 7. Our planned settings include a familywise significance level of 0.05, Holm adjustment, Newey–West lag of 2 and a practical bias tolerance of 500 rentals.
+For our investigation, we selected Route A to check forecast bias at horizons 1, 3 and 7. The registered settings include a familywise significance level of 0.05, Holm adjustment, Newey–West lag of 2 and a practical bias tolerance of 500 rentals.
 
 The selection script generates `route_A_registration.md` with the selected challenger and investigation settings. These settings and the tie-breaking rules are finalized before calibration. The calibration script checks that the registration, model forms and selection results have been committed and remain unchanged.
 
@@ -37,7 +47,9 @@ For both finalist models, we calculate model-based and empirical 90% prediction 
 
 We compare six decision policies across 31 Sunday decisions. Model-based upper bounds are used for the interval-based policies, and costs are compared at r/2, r and 2r. The empirical interval summaries calculated on calibration data are treated as in-sample results.
 
-The calibration results are stored in `outputs/calibration/`, the development dataset in `data/development.csv` and the proposed freeze settings in `protocol.md`.
+The calibration results are stored in `outputs/calibration/`, including forecasts, empirical radii, interval summaries, actions, policy replay and Route A errors. The development dataset is stored in `data/development.csv`.
+
+There were 31 Sunday decisions and 6 events. ETS / point has the lowest calibration replay cost at all three tested cost ratios. At the base ratio (250/60), it has 1 miss, 5 false alarms and a normalized cost of 9.17, compared with 15.50 for seasonal naive / point. The upper-bound ETS rule eliminates misses but produces 20 false alarms. These are development results, not final evaluation results. The preferred policy and remaining freeze settings must be confirmed in `protocol.md` before final evaluation.
 
 ### Freeze and Final Evaluation
 
