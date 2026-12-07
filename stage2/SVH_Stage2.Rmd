@@ -46,7 +46,9 @@ showtab(file.path(s,'horizon_scores.csv'))
 knitr::include_graphics(c(file.path(s,'horizon_mae.png'),file.path(s,'residual_acf.png')))
 ```
 
-The residual ACF checks whether errors still have time dependence. Interpretation of the residual ACF is pending review of the R output.
+ETS has the lowest overall selection MAE (746.17 rentals), compared with SARIMA (918.52) and seasonal naive (941.18). Its overall MAE is 20.72% lower than the seasonal naive benchmark. ETS has the lowest MAE at nine of the 14 horizons, although seasonal naive performs slightly better at the seven-day staffing lead (725.27 versus 749.42 rentals). The calibration policy replay therefore remains important for the operational decision.
+
+The residual ACF checks whether errors still have time dependence. Seasonal naive shows a strong negative spike at lag 7, suggesting remaining weekly error dependence. SARIMA has smaller residual correlations overall, although some spikes exceed the reference bands. ETS shows a positive spike at lag 1 and negative spikes around lags 4 and 5. These diagnostics suggest that some dependence remains; they do not establish white-noise residuals.
 
 ## Dated decision trace
 
@@ -72,7 +74,9 @@ if (isTRUE(params$show_calibration)) {
   cat('Four pairs: each finalist has model-based and empirical 90% intervals. There are 31 errors per model/horizon and the empirical radius is the 29th smallest absolute error. No pooling. Empirical calibration coverage is in-sample.\n\n')
   print(showtab(file.path(cdir,'radii.csv')))
   cat('\n\n'); print(showtab(file.path(cdir,'interval_summary_in_sample.csv')))
+  cat('\n\nBoth empirical intervals cover 406 of 434 forecasts (93.55%) in calibration. ETS has narrower mean intervals than seasonal naive under both methods. Its model-based interval has lower coverage (86.18% versus 89.86%), showing a trade-off between coverage and width. These are calibration results, not evidence of final-period coverage.\n')
   cat('\n\n## Six-policy replay\n\n'); print(showtab(file.path(cdir,'replay.csv')))
+  cat('\n\nAcross 31 decisions and 6 events, ETS / point has the lowest normalized cost at all three cost ratios. At the base ratio it misses one event and produces five false alarms, costing 9.17 compared with 15.50 for seasonal naive / point. The ETS upper-bound rule catches all events but produces 20 false alarms. The calibration evidence favors the point rule at the declared costs.\n')
   cat('\n\n'); cat(paste(grep('^Preferred policy:',readLines('protocol.md'),value=TRUE),collapse='\n'))
   cat('\n\nThe proposed freeze settings are recorded in protocol.md. Final evaluation follows the reviewed and tagged freeze commit.\n')
 }
