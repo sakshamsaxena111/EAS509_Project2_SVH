@@ -1,0 +1,7 @@
+"policy","N","E","misses","false_alarms","cost_half","cost_base","cost_double"
+"Seasonal naive / point",31,6,3,3,9.25,15.5,28
+"Seasonal naive / upper",31,6,0,19,19,19,19
+"ETS / point",31,6,1,5,7.08333333333333,9.16666666666667,13.3333333333333
+"ETS / upper",31,6,0,20,20,20,20
+"Always flag",31,6,0,25,25,25,25
+"Never flag",31,6,6,0,12.5,25,50
