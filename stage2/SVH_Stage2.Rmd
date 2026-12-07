@@ -64,9 +64,9 @@ The professor's 1.15 example is a false alarm. Under our training-chosen multipl
 
 ## Structure and Route A
 
-Stage 1 used 44 weekly normalized profiles. PC1 explained 34.3% and PC2 27.7%. Cosine similarity was 0.950 without the last four weeks and 0.902 without the first four, using a 0.90 cutoff. Sunday loadings changed more in the first-block check. We do not claim a fixed weekday mean effect. For staffing, we calibrate the Sunday interval using its own horizon errors only. Route A uses three tests on the selected challenger at horizons 1, 3 and 7. Each has 31 eligible calibration errors; minimum 30. The hypotheses must be registered before opening calibration errors. All 14 horizons are forecast. The generated route_A_registration.md records the hypothesis family, alpha, practical bias and HAC method. Route A examples for the video are limited to selection data.
+Stage 1 used 44 weekly normalized profiles. PC1 explained 34.3% and PC2 27.7%. Cosine similarity was 0.950 without the last four weeks and 0.902 without the first four, using a 0.90 cutoff. Sunday loadings changed more in the first-block check. We do not claim a fixed weekday mean effect. For staffing, we calibrate the Sunday interval using its own horizon errors only. Route A uses three tests on the selected challenger at horizons 1, 3 and 7. Each has 31 eligible calibration errors; minimum 30. We registered our three hypotheses before running calibration. Each selected horizon has 31 dated calibration errors, which meets the minimum requirement of 30 errors per hypothesis. All 14 horizons are forecast. The generated route_A_registration.md records the hypothesis family, alpha, practical bias and HAC method. Route A examples for the video are limited to selection data.
 
-Open question: can the model-based upper-bound policy reduce misses enough to justify extra false alarms at the declared cost ratio?
+**Open question:** ETS / point performed best during calibration, but we still want to see whether it remains the most useful staffing policy on the six final evaluation decisions. With so few final decisions, even one missed event could noticeably affect the policy comparison.
 
 ```{r calibration, results='asis'}
 if (isTRUE(params$show_calibration)) {
