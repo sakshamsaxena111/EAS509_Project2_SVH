@@ -1,0 +1,2 @@
+"frozen_policy","baseline_policy","frozen_cost","baseline_cost","cost_savings_units","cost_reduction_pct"
+"ETS / point","Seasonal naive / point",4.16666666666667,6.16666666666667,120,32.4324324324324

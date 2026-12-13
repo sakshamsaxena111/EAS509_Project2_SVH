@@ -1,0 +1,4 @@
+"cost_scenario","lowest_cost","lowest_cost_policies","frozen_policy_cost","frozen_policy_is_best"
+"cost_half",2.08333333333333,"ETS / point; Never flag",2.08333333333333,TRUE
+"cost_base",4,"Seasonal naive / upper",4.16666666666667,FALSE
+"cost_double",4,"Seasonal naive / upper",8.33333333333333,FALSE

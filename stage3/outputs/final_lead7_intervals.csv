@@ -1,0 +1,5 @@
+"model","interval_method","n","covered","coverage_pct","mean_width","mean_winkler"
+"ETS","empirical",6,5,83.3333333333333,3965.83833858842,10871.8200519741
+"Seasonal naive","empirical",6,4,66.6666666666667,3990,12383.3333333333
+"ETS","model-based",6,5,83.3333333333333,3164.77181138922,11432.283738948
+"Seasonal naive","model-based",6,4,66.6666666666667,3962.26061674701,12410.5452269364
