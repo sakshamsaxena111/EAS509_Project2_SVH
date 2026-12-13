@@ -1,0 +1,4 @@
+"horizon","n","mean_error","MAE","direction","important"
+1,6,-570.212923706929,767.919685358001,"Overforecast",TRUE
+3,6,422.620409626403,448.224113676729,"Underforecast",FALSE
+7,6,-713.379590373597,926.815981307675,"Overforecast",TRUE
