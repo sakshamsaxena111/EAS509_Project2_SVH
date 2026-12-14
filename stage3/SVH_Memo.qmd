@@ -1,0 +1,742 @@
+---
+title: "Bike Sharing Demand Forecasting"
+subtitle: "EAS 509 Project 2 - Final Team Memo"
+author: "Saksham Saxena, Harini Karnati, Varshitha Gangadi"
+date: "December 14, 2026"
+format:
+  pdf:
+    documentclass: article
+    geometry: margin=0.75in
+    fontsize: 11pt
+    colorlinks: true
+    toc: false
+execute:
+  echo: false
+  warning: false
+  message: false
+header-includes: |
+  \AtBeginDocument{
+    \setlength{\parskip}{4pt}
+    \setlength{\parindent}{0pt}
+    \setlength{\textfloatsep}{8pt}
+    \setlength{\floatsep}{8pt}
+    \setlength{\intextsep}{8pt}
+    \setlength{\emergencystretch}{2em}
+    \raggedbottom
+  }
+---
+
+# Recommended action
+
+We recommend keeping the frozen ETS point-forecast
+rule for the next evaluation cycle.
+
+Each Sunday, we forecast demand for the next
+14 days. If the seven-day-ahead ETS forecast is
+at or above 1.25 times the median rental count
+of the last eight observed Sundays, a staffing
+and bike review should take place by Monday noon.
+
+However, the rule missed the only high-demand
+event in the final period. We recommend reviewing
+the policy after collecting more Sunday decisions,
+particularly if missed events become more frequent
+or expensive.
+
+The seasonal naive upper-bound rule should be
+considered as an alternative for testing on fresh
+data, not as a retrospective replacement.
+
+# Final decision performance
+
+We evaluated six Sunday decisions in the final
+period, including one high-demand event.
+
+| Measure | Frozen ETS point | Seasonal naive point |
+|:---|---:|---:|
+| Decisions | 6 | 6 |
+| Events | 1 | 1 |
+| Misses | 1 | 1 |
+| False alarms | 0 | 2 |
+| Normalized cost | 4.17 | 6.17 |
+| Planning units | 250 | 370 |
+
+The frozen policy reduced costs by 120 planning
+units, or 32.43%, compared with the seasonal
+naive point rule.
+
+However, it issued no alerts and missed the only
+event. Its final decisions were therefore identical
+to the Never flag policy.
+
+On September 16, 2012, ETS predicted 7667.81
+rentals for September 23. The threshold was
+7721.25, while actual demand was 7907 rentals.
+The forecast was below the threshold by only
+53.44 rentals, but this was enough to miss
+the staffing review.
+
+## Cost sensitivity
+
+At half the original cost ratio, ETS point and
+Never flag tied for the lowest cost.
+
+At the original and doubled cost ratios, seasonal
+naive upper had the lowest cost. At the original
+ratio, it cost 240 planning units compared with
+250 for the frozen policy.
+
+We retained the frozen ETS point policy without
+changing its settings after the final evaluation.
+The complete replay and dated decisions are
+provided in Appendix A.
+
+# Forecast accuracy
+
+Our two finalists were seasonal naive and
+ETS(A,N,N). We kept their model forms fixed and
+used expanding available history at each forecast
+origin.
+
+Six Sunday origins produced 84 forecasts per
+model across the 14-day forecast horizon.
+
+| Model | Overall MAE | Overall RMSE | Day 7 MAE |
+|:---|---:|---:|---:|
+| ETS | 839.07 | 1205.84 | 926.82 |
+| Seasonal naive | 965.04 | 1418.48 | 1529.83 |
+
+ETS reduced overall MAE by 13.05% and had lower
+MAE at 10 of the 14 horizons.
+
+At the seven-day decision horizon, ETS reduced
+MAE by approximately 39.4%. However, better
+forecast accuracy did not guarantee the lowest
+operational cost.
+
+Horizon-wise scores and the accuracy figure
+are included in Appendix B.
+
+# Prediction interval quality
+
+We evaluated model-based and empirical 90%
+prediction intervals for both finalists.
+
+| Model | Method | Covered/Total | Mean width | Mean Winkler |
+|:---|:---|---:|---:|---:|
+| ETS | Empirical | 76/84 | 3766.79 | 6287.70 |
+| ETS | Model-based | 75/84 | 3181.35 | 6144.99 |
+| Seasonal naive | Empirical | 74/84 | 4828.00 | 7600.62 |
+| Seasonal naive | Model-based | 74/84 | 4782.87 | 7073.34 |
+
+ETS empirical intervals achieved coverage closest
+to 90%. The model-based ETS intervals were narrower
+and had the lowest overall Winkler score.
+
+At horizon 7, both ETS interval methods covered
+five out of six observations, while both seasonal
+naive methods covered four.
+
+Coverage should be treated as approximate because
+overlapping forecast paths share target dates.
+Additional interval results are in Appendix C.
+
+# Training-period structure
+
+Our Stage 1 analysis used PCA on 44 normalized
+weekly demand profiles.
+
+PC1 explained 34.3% of the variation. Removing
+the last four weeks gave a cosine similarity of
+0.950, while removing the first four gave 0.902.
+Both exceeded our predefined cutoff of 0.90.
+
+The weekly pattern was reasonably stable, with
+larger weekend loadings. However, PC2 explained
+27.7% of the variation, and the average weekly
+profile was nearly flat.
+
+This supported testing weekly seasonal models,
+but not assuming that weekends always have
+higher demand. The final choice of ETS was
+based on selection-period forecast accuracy.
+
+# Route A investigation
+
+We investigated mean signed ETS forecast errors
+at horizons 1, 3 and 7 using 31 dated calibration
+errors per horizon.
+
+Newey-West standard errors and Holm-adjusted
+p-values were used as registered before calibration.
+
+None of the three tests were statistically
+significant at the 0.05 level.
+
+The final-period descriptive results were:
+
+| Horizon | Calibration mean error | Final mean error |
+|:---|---:|---:|
+| 1 | -207.82 | -570.21 |
+| 3 | 318.28 | 422.62 |
+| 7 | -329.79 | -713.38 |
+
+Negative errors indicate overforecasting and
+positive errors indicate underforecasting.
+
+The bias direction remained consistent across
+both periods, but its magnitude increased.
+Final mean errors at horizons 1 and 7 exceeded
+our practical importance threshold of 500 rentals.
+
+We did not perform new hypothesis tests on the
+final observations or introduce a bias correction.
+
+The seven-day bias should be monitored on fresh
+data before any adjustment to the staffing rule.
+Full investigation results are in Appendix D.
+
+# Limitations and conclusion
+
+The main limitation is that the final period
+contains only six decisions and one high-demand
+event. One missed event can substantially change
+the policy rankings.
+
+ETS performed better than seasonal naive in
+overall forecast accuracy and interval quality.
+The frozen point policy also reduced costs
+relative to the baseline point rule.
+
+Nevertheless, it missed the only event and was
+not the lowest-cost policy at the original cost
+ratio. We therefore recommend continued monitoring
+and prospective evaluation of the alternative
+upper-bound rule before making a policy change.
+
+
+
+ 
+
+\newpage
+
+# Technical Appendix
+
+```{r}
+#| label: appendix-setup
+
+library(knitr)
+
+load_output <- function(name) {
+  read.csv(
+    file.path("outputs", name),
+    check.names = FALSE
+  )
+}
+
+show_table <- function(x, digits = 2) {
+  knitr::kable(
+    x,
+    digits = digits,
+    row.names = FALSE
+  )
+}
+```
+
+## Appendix A - Policy replay and decisions
+
+### Calibration policy replay
+
+```{r}
+cal_replay <- read.csv(
+  "../stage2/outputs/calibration/replay.csv"
+)
+
+names(cal_replay) <- c(
+  "Policy", "N", "E", "Misses",
+  "False alarms", "r/2", "r", "2r"
+)
+
+show_table(cal_replay)
+```
+
+The ETS point rule was selected before final
+evaluation because it had the lowest calibration
+cost at all three cost ratios.
+
+### Final policy replay
+
+```{r}
+replay <- load_output("final_replay.csv")
+
+names(replay) <- c(
+  "Policy", "N", "E", "Misses",
+  "False alarms", "r/2", "r", "2r",
+  "Units"
+)
+
+show_table(replay)
+```
+
+Here, N is the number of decisions and E is the
+number of observed high-demand events.
+
+### Dated final decisions
+
+```{r}
+actions <- load_output("final_actions.csv")
+
+tab <- actions[, c(
+  "origin", "target", "actual",
+  "threshold", "ets_point", "event",
+  "ETS / point"
+)]
+
+names(tab) <- c(
+  "Origin", "Target", "Actual",
+  "Threshold", "ETS", "Event", "Flag"
+)
+
+show_table(tab)
+```
+
+
+\newpage
+
+### Alternative decision rules
+
+```{r}
+tab <- actions[, c(
+  "target",
+  "Seasonal naive / point",
+  "Seasonal naive / upper",
+  "ETS / upper",
+  "Always flag",
+  "Never flag"
+)]
+
+names(tab) <- c(
+  "Target", "SN point", "SN upper",
+  "ETS upper", "Always", "Never"
+)
+
+show_table(tab)
+```
+
+### Cost calculation
+
+The assumed miss cost is 250 planning units
+and the false alarm cost is 60 planning units.
+
+$$r = \frac{250}{60} = 4.1667$$
+
+$$C = rM + F$$
+
+where M is the number of misses and F is the
+number of false alarms.
+
+For the frozen ETS point policy:
+
+$$C = 4.1667(1)+0 = 4.1667$$
+
+For the seasonal naive point rule:
+
+$$C = 4.1667(1)+2 = 6.1667$$
+
+The corresponding costs are 250 and 370
+planning units.
+
+$$
+\text{Cost reduction} =
+\frac{370-250}{370}\times100 = 32.43\%
+$$
+
+\newpage
+
+## Appendix B - Forecast accuracy and diagnostics
+
+### Selection-period model comparison
+
+```{r}
+show_table(read.csv(
+  "../stage2/outputs/selection/overall_scores.csv"
+))
+```
+
+ETS was selected as the challenger using
+selection-period MAE.
+
+### Final overall and horizon-wise accuracy
+
+```{r}
+show_table(load_output("final_overall_scores.csv"))
+
+scores <- load_output("final_horizon_scores.csv")
+
+ets <- scores[scores$model == "ETS", ]
+sn <- scores[scores$model == "Seasonal naive", ]
+
+ets <- ets[order(ets$horizon), ]
+sn <- sn[order(sn$horizon), ]
+
+tab <- data.frame(
+  Horizon = ets$horizon,
+  N = ets$n,
+  ETS_MAE = ets$MAE,
+  ETS_RMSE = ets$RMSE,
+  SN_MAE = sn$MAE,
+  SN_RMSE = sn$RMSE
+)
+
+show_table(tab)
+```
+
+### Accuracy calculations
+
+$$
+MAE = \frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
+$$
+
+$$
+RMSE = \sqrt{
+\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+}
+$$
+
+Each finalist has 84 final forecast errors.
+Each horizon has six dated forecast errors.
+
+\newpage
+
+### Horizon-wise accuracy figure
+
+![Final forecast MAE by horizon](outputs/final_horizon_mae.png){width=95%}
+
+The vertical reference line marks horizon 7,
+which is used for the staffing decision.
+
+### Residual diagnostic
+
+![Frozen Stage 2 residual autocorrelation diagnostic](../stage2/outputs/selection/residual_acf.png){width=85%}
+
+This diagnostic comes from Stage 2. It is included
+for reference and was not used to change the
+model forms after the freeze.
+
+\newpage
+
+## Appendix C - Prediction intervals
+
+### Calibration interval results
+
+```{r}
+cal_pi <- read.csv(
+  "../stage2/outputs/calibration/interval_summary_in_sample.csv"
+)
+
+cal_pi$coverage_pct <-
+  100 * cal_pi$covered / cal_pi$n
+
+cal_pi$calibration_only <- NULL
+
+show_table(cal_pi)
+```
+
+These calibration coverage estimates are
+in-sample results.
+
+### Final interval results
+
+```{r}
+tab <- load_output("final_interval_summary.csv")
+
+names(tab) <- c(
+  "Model", "Method", "N", "Covered",
+  "Coverage (%)", "Width", "Winkler"
+)
+
+show_table(tab)
+```
+
+### Seven-day interval results
+
+```{r}
+tab <- load_output("final_lead7_intervals.csv")
+
+names(tab) <- c(
+  "Model", "Method", "N", "Covered",
+  "Coverage (%)", "Width", "Winkler"
+)
+
+show_table(tab)
+```
+
+
+\newpage
+
+### Frozen empirical radii
+
+```{r}
+radii <- read.csv(
+  "../stage2/outputs/calibration/radii.csv"
+)
+
+ets <- radii[radii$model == "ETS", ]
+sn <- radii[radii$model == "Seasonal naive", ]
+
+ets <- ets[order(ets$horizon), ]
+sn <- sn[order(sn$horizon), ]
+
+show_table(data.frame(
+  Horizon = ets$horizon,
+  n = ets$n,
+  k = ets$k,
+  ETS_radius = ets$radius,
+  SN_radius = sn$radius
+))
+```
+
+The empirical radius is the 29th ordered absolute
+calibration error out of 31 errors for each
+model and horizon.
+
+The interval is constructed as:
+
+$$[L,U]=[\hat{y}-q,\hat{y}+q]$$
+
+The full-precision radii are stored in the
+frozen calibration CSV. The table is rounded
+for presentation only.
+
+### Interval calculations
+
+$$
+\text{Coverage} =
+\frac{\text{Number covered}}{\text{Total forecasts}}
+\times100
+$$
+
+$$\text{Width}=U-L$$
+
+At the 90 percent prediction interval level:
+
+$$W=(U-L)+20\max(L-y,0,y-U)$$
+
+The Winkler score penalizes both unnecessarily
+wide intervals and observations falling outside
+the interval.
+
+\newpage
+
+## Appendix D - Route A investigation
+
+### Registered calibration tests
+
+```{r}
+route <- load_output(
+  "route_A_calibration_results.csv"
+)
+
+tab <- route[, c(
+  "horizon", "n", "mean_error",
+  "NW_se", "t", "p_raw", "p_Holm"
+)]
+
+names(tab) <- c(
+  "Horizon", "N", "Mean error",
+  "NW SE", "t", "Raw p", "Holm p"
+)
+
+show_table(tab, digits = 4)
+```
+
+All three tests used an intercept-only regression,
+Newey-West standard errors with lag 2, and a
+t reference distribution with 30 degrees of freedom.
+
+The familywise significance level was 0.05.
+
+None of the three hypotheses were rejected after
+Holm adjustment.
+
+### Final-period descriptive bias
+
+```{r}
+tab <- load_output("route_A_final_bias.csv")
+
+names(tab) <- c(
+  "Horizon", "N", "Mean error",
+  "MAE", "Direction", "Important"
+)
+
+show_table(tab)
+```
+
+The practical importance threshold was an
+absolute mean signed error of 500 rentals.
+
+### Main investigation figure
+
+![ETS mean signed error comparison](outputs/route_A_bias_comparison.png){width=58%}
+
+Calibration contains 31 errors per horizon.
+Final evaluation contains six errors per horizon.
+
+Negative signed errors indicate overforecasting,
+and positive errors indicate underforecasting.
+
+The relatively short samples limit our ability
+to identify persistent bias. We will monitor
+seven-day errors on fresh data before considering
+a change to the decision rule.
+
+\newpage
+
+## Appendix E - Data and reproducibility
+
+### Chronological data split
+
+| Period | Start | End | Days |
+|:---|:---|:---|---:|
+| Training | 2011-01-01 | 2011-11-06 | 310 |
+| Selection | 2011-11-07 | 2012-01-29 | 84 |
+| Calibration | 2012-01-30 | 2012-09-09 | 224 |
+| Final | 2012-09-10 | 2012-10-28 | 49 |
+
+The final evaluation uses six Sunday origins
+and only observations available through each
+forecast origin.
+
+### Frozen protocol
+
+- Finalists: Seasonal naive and ETS(A,N,N).
+- Update: Expanding history with fixed model forms.
+- Forecast length: 14 days.
+- Action horizon: 7 days.
+- Prediction interval level: 90 percent.
+- Preferred policy: ETS point.
+- Miss cost: 250 planning units.
+- False alarm cost: 60 planning units.
+
+The full protocol is stored in
+`stage2/protocol.md`.
+
+The Stage 2 freeze is preserved by the Git
+tag `freeze`.
+
+### Data source and retrieval
+
+Fanaee-T, H. (2013). Bike Sharing Dataset.
+UCI Machine Learning Repository.
+
+DOI: 10.24432/C5W894.
+
+Dataset page:
+
+<https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset>
+
+We downloaded the official ZIP archive, extracted
+day.csv, and retained dteday and cnt for the
+first 667 observations.
+
+We verified that the first 618 observations
+matched the frozen development dataset exactly.
+
+The prepared data is stored in
+`stage3/data/counts_through_final.csv`.
+
+The official download URL and previous data
+sources are recorded in `stage2/data/SOURCES.md`.
+
+
+\newpage
+
+### Reproducibility commands
+
+Run from the repository root.
+
+Render the complete memo and appendix:
+
+```bash
+quarto render stage3/SVH_Memo.qmd --to pdf
+```
+
+Issue a forecast and staffing action:
+
+```bash
+Rscript stage3/issue_forecast.R 2012-10-28
+```
+
+The second command uses only observations available
+through the supplied Sunday origin.
+
+Our demonstration at October 28, 2012, produced
+an ETS seven-day forecast of 6863.10 rentals for
+November 4 against a threshold of 8570.62.
+
+No additional staffing and bike review was
+triggered. No subsequent outcome was used.
+
+### Software versions
+
+- R version 4.6.1 (2026-06-24)
+- Quarto: 1.10.19
+- forecast: 9.0.2
+- sandwich: 3.1.3
+- knitr: 1.52
+- rmarkdown: 2.32
+
+The complete forecasting session information is
+available in `stage3/outputs/session_info.txt`.
+
+All computation scripts, forecast records, decision
+records and investigation results are included in
+the project repository.
+
+\newpage
+
+## Appendix F - Team contributions and verification
+
+### Individual contributions
+
+**Saksham Saxena**
+
+- Final dataset preparation and validation.
+- Final forecasting and accuracy evaluation.
+- Horizon-wise visualization and numerical checks.
+- Authored output: final_overall_scores.csv.
+- Reviewed output: [PENDING REVIEW]
+- Signature: [PENDING SIGNATURE]
+
+**Harini Karnati**
+
+- Model-based and empirical interval evaluation.
+- Six-policy replay and cost sensitivity analysis.
+- Verification of interval scores and policy costs.
+- Authored output: final_replay.csv.
+- Reviewed output: [PENDING REVIEW]
+- Signature: [PENDING SIGNATURE]
+
+**Varshitha Gangadi**
+
+- Route A statistical investigation.
+- Newey-West and Holm correction verification.
+- Forecast-and-action command implementation.
+- Authored output: route_A_calibration_results.csv.
+- Reviewed output: [PENDING REVIEW]
+- Signature: [PENDING SIGNATURE]
+
+### AI Use Statement
+
+AI tools were used for conceptual clarification of time series forecasting, prediction intervals, hypothesis testing, and model evaluation techniques. The team independently implemented the statistical methods, performed the analysis, evaluated the results, and developed the final recommendations.
+
+### Clean-clone reproducibility verification
+
+- Verified by: [PENDING]
+- Verification date: [PENDING]
+- Repository commit tested: [PENDING]
+- Memo rendering command: [PENDING]
+- Forecast-and-action command: [PENDING]
+- Signature: [PENDING SIGNATURE]
+
+ 

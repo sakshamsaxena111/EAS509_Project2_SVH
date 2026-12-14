@@ -94,3 +94,15 @@ outputs/session_info.txt.
 ![Final horizon-wise MAE](outputs/final_horizon_mae.png)
 
 
+
+## Reproducibility
+
+Requirements: R, Quarto, LaTeX and Git.
+
+R packages: forecast, sandwich, knitr, rmarkdown.
+
+Run from the repository root:
+
+    quarto render stage3/SVH_Memo.qmd --to pdf
+    Rscript stage3/issue_forecast.R 2012-10-28
+
