@@ -1,6 +1,6 @@
 ---
 title: "Bike Sharing Demand Forecasting"
-subtitle: "EAS 509 Project 2 - Final Team Memo"
+subtitle: "EAS 509 Project 2 - Team Memo"
 author: "Saksham Saxena, Harini Karnati, Varshitha Gangadi"
 date: "December 14, 2026"
 format:
