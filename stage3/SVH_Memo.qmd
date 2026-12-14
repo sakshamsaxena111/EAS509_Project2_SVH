@@ -705,8 +705,8 @@ the project repository.
 - Final forecasting and accuracy evaluation.
 - Horizon-wise visualization and numerical checks.
 - Authored output: final_overall_scores.csv.
-- Reviewed output: [PENDING REVIEW]
-- Signature: [PENDING SIGNATURE]
+- Reviewed output: final_replay.csv
+- Signature: /s/ Saksham Saxena
 
 **Harini Karnati**
 
@@ -714,8 +714,8 @@ the project repository.
 - Six-policy replay and cost sensitivity analysis.
 - Verification of interval scores and policy costs.
 - Authored output: final_replay.csv.
-- Reviewed output: [PENDING REVIEW]
-- Signature: [PENDING SIGNATURE]
+- Reviewed output: route_A_calibration_results.csv
+- Signature: /s/ Harini Karnati
 
 **Varshitha Gangadi**
 
@@ -723,8 +723,8 @@ the project repository.
 - Newey-West and Holm correction verification.
 - Forecast-and-action command implementation.
 - Authored output: route_A_calibration_results.csv.
-- Reviewed output: [PENDING REVIEW]
-- Signature: [PENDING SIGNATURE]
+- Reviewed output: final_overall_scores.csv
+- Signature: /s/ Varshitha Gangadi 
 
 ### AI Use Statement
 
@@ -732,11 +732,11 @@ AI tools were used for conceptual clarification of time series forecasting, pred
 
 ### Clean-clone reproducibility verification
 
-- Verified by: [PENDING]
-- Verification date: [PENDING]
-- Repository commit tested: [PENDING]
-- Memo rendering command: [PENDING]
-- Forecast-and-action command: [PENDING]
-- Signature: [PENDING SIGNATURE]
+- Verified by: Saksham Saxena
+- Verification date: December 13, 2026
+- Repository commit tested: bd7b30862b2022c8246ccd88b9f7c533abbe24aa
+- Memo rendering command: PASSED
+- Forecast-and-action command: PASSED
+- Signature: /s/ Saksham Saxena
 
  
